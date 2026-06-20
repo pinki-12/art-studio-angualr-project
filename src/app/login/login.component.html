@@ -1,0 +1,59 @@
+ <!-- Hero Start -->
+ <div class="container-fluid bg-primary py-5 bg-hero" style="margin-bottom: 90px;">
+    <div class="container py-5">
+        <div class="row justify-content-start">
+            <div class="col-12 col-lg-8 text-center text-lg-start">
+                <h1 class="display-1 text-dark">Art Studio</h1>
+                <div class="pt-2">
+                    <a routerLink="" class="btn btn-secondary rounded-pill py-2 px-4 mx-2">Home</a>
+                    <a routerLink="" class="btn btn-secondary rounded-pill py-2 px-4 mx-2">Login</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Hero End -->
+
+<!-- Contact Start -->
+<div class="container-xxl ">
+    <div class="container">
+        <div class="row g-5">
+            <div class="col-12 col-lg-3 d-none d-lg-block"></div>
+            <div class="col-12 col-lg-6 wow fadeIn" data-wow-delay="0.1s">
+                <h1 class="display-5">Login for more....</h1>
+                <p class="mb-4">Don't have account? <a routerLink="/user/register"class="text-info">Register</a>.</p>
+                <form (submit)="submit()"#loginForm="ngForm">
+                    <div class="row g-3">
+
+                        
+                         <div class="col-md-12">
+                            <div class="form-floating">
+                                <input type="email" class="form-control" id="email" placeholder="Your Email"
+                                name="email" [(ngModel)]="email">
+                                <label for="email">Your Email</label>
+                            </div>
+                            <!--{{email}}-->
+                        </div>
+                        
+                        <div class="col-12">
+                            <div class="form-floating">
+                                <input type="password" class="form-control" id="password" placeholder="Password"
+                                name="password" [(ngModel)]="password">
+                                <label for="password">Password</label>
+                            </div>
+                        </div>
+                        
+                        
+                        <div class="col-12">
+                            <button class="btn btn-primary py-3 px-4 mb-4" type="submit" [disabled]="loginForm.invalid">Login</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="col-12 col-lg-3 d-none d-lg-block"></div>
+        </div>
+    </div>
+</div>
+<!-- Contact End -->
+
+

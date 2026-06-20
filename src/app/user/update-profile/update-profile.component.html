@@ -1,0 +1,84 @@
+<!-- Hero Start -->
+<div class="container-fluid bg-primary py-5 bg-hero" style="margin-bottom: 90px;">
+    <div class="container py-5">
+        <div class="row justify-content-start">
+            <div class="col-12 col-lg-8 text-center text-lg-start">
+                <h1 class="display-1 text-dark">Art Studio</h1>
+                <div class="pt-2">
+                    <a routerLink="" class="btn btn-secondary rounded-pill py-2 px-4 mx-2">Home</a>
+                    <a routerLink="" class="btn btn-secondary rounded-pill py-2 px-4 mx-2">Update-Profile</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Hero End -->
+
+<!-- Contact Start -->
+<div class="container-xxl ">
+    <div class="container">
+        <div class="col-10 offset-1">
+            <div class="border-bottom border-top border-primary bg-light ">
+                <div class="container rounded bg-white mt-5 mb-5">
+                    <div class="row">
+                        <div class="col-md-4 border-right">
+                            <div class="d-flex flex-column align-items-center text-center p-3 py-5"><img
+                                    class="rounded-circle mt-5" width="150px" [src]="customerObj.idProof">
+                            </div>
+                        </div>
+                        <div class="col-md-8 border-right">
+                            <div class="p-3 py-5">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <h4 class="text-right">Profile Settings</h4>
+                                </div>
+                                <form (ngSubmit)="submit()" #addForm="ngForm">
+                                    <div class="row mt-3">
+                                        <div class="col-md-12 my-2"><label class="labels">Email</label>
+                                            <input type="email" readonly class="form-control" [(ngModel)]="customerObj.email" name="email"></div>
+
+
+                                        <div class="col-md-12 my-2"><label class="labels">Name</label><input type="text"
+                                                class="form-control" placeholder="Enter Your Name" value=""
+                                                [(ngModel)]="customerObj.name" name="name"></div>
+
+                                        <div class="col-md-12 my-2">
+
+                                            <label class="labels">Contact</label>
+                                            <input type="number" class="form-control" placeholder="Enter Contact "
+                                                value="" [(ngModel)]="customerObj.contact" name="contact">
+
+                                        </div>
+                                        <div class="col-md-12 my-2">
+
+                                            <label class="labels">Upload Profile</label>
+                                            <input type="file" class="form-control" placeholder="profile " value=""
+                                                (change)="imgUpload($event)">
+
+                                        </div>
+                                        <div class="col-md-12 my-2">
+
+                                            <label class="labels">Address </label>
+                                            <textarea class="form-control" [(ngModel)]="customerObj.address"
+                                                name="address">
+                                        </textarea>
+                                        </div>
+
+                                    </div>
+
+                                    <div class="mt-5 text-center ">
+                                        <button class="btn btn-primary profile-button" type="submit">Save
+                                            Profile</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Contact End -->

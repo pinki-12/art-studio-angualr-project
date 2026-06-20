@@ -1,0 +1,97 @@
+<!-- Hero Start -->
+<div class="container-fluid bg-primary py-5 bg-hero">
+    <div class="container py-5">
+        <div class="row justify-content-start">
+            <div class="col-12 col-lg-8 text-center text-lg-start">
+                <h1 class="display-1 text-dark">View Paintings</h1>
+                <nav aria-label="breadcrumb animated slideInDown">
+                    <ol class="breadcrumb mb-0">
+                        <li class="breadcrumb-item btn btn-secondary rounded-pill py-2 px-4 mx-2"><a
+                                routerLink="/admin/dashboard">Dashboard</a></li>
+                        <li class="breadcrumb-item active btn btn-secondary rounded-pill py-2 px-4 mx-2"
+                            aria-current="page">View Paintings</li>
+
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Hero End -->
+
+
+<div class="container-xxl py-5 ">
+    <div class="container">
+        <div class="table-responsive">
+            <table class="table table-hover table-bordered table-striped shadow-sm">
+                <thead class="table-warning">
+                    <tr class="text-center">
+                        <th scope="col">#</th>
+                        <th scope="col">Name</th>
+                        <th scope="col" style="white-space: nowrap;">User Detail</th>
+
+                        <th scope="col">Category</th>
+                        <th scope="col">Image</th>
+                        <th scope="col" style="white-space: nowrap;">Start Price</th>
+                        <th scope="col">Size</th>
+                        <th scope="col">Deal</th>
+                        <th scope="col">idea</th>
+                        <th scope="col">description</th>
+
+
+                        <!-- <th scope="col">Created At</th> -->
+                        <th scope="col">Bids</th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                    @for(i of paintings; track $index ){
+                    <tr class="text-center align-middle">
+                        <th scope="row">{{$index+1}}</th>
+                        <td style="white-space: nowrap;">{{i.name}}</td>
+
+                        <td style="white-space: nowrap;">
+                            <strong>Name:</strong> <span> {{i.userName}}</span><br>
+                            <strong>Contact:</strong> <span> {{i.userContact}}</span>
+
+                        </td>
+                        <td>{{i.categoryName}}</td>
+                        <td>
+
+                            <img [src]="i.imageUrl" alt="" class="img-thumbnail" height="100px" width="120px">
+
+                        </td>
+                        <td>{{i.startPrice}}</td>
+                        <td>{{i.size}}</td>
+                        <td>
+                            @if(i.isDealClosed){
+                            closed
+
+                            }
+                            @else{
+                            open
+
+                            }
+                        </td>
+                        <td>{{i.idea}}</td>
+                        <td>{{i.description}}</td>
+
+
+
+
+                        <!-- <td>{{i.createdAt | date}}</td> -->
+                        <td>
+                            <a [routerLink]="['/admin/view-bids',i.id]"> <button class="btn text-success btn-lg">
+                                    <i class="bi bi-eye"></i>
+                                </button></a>
+                        </td>
+
+                    </tr>
+                    }
+
+
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

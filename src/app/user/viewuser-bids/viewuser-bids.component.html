@@ -1,0 +1,85 @@
+<!-- Hero Start -->
+<div class="container-fluid bg-primary py-5 bg-hero">
+    <div class="container py-5">
+        <div class="row justify-content-start">
+            <div class="col-12 col-lg-8 text-center text-lg-start">
+                <h1 class="display-1 text-dark">View Bids</h1>
+                <div class="pt-2">
+                    <a href="" class="btn btn-secondary rounded-pill py-2 px-4 mx-2">Home</a>
+                    <a href="" class="btn btn-secondary rounded-pill py-2 px-4 mx-2">Blog Detail</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Hero End -->
+
+
+<!-- Blog Start -->
+<div class="container-fluid py-6">
+    <div class="container py-5">
+        @if(paintingData.isDealClosed==false){
+        <div class="row mb-2">
+            <div class="col-md text-end">
+                <a>
+                    <button class="btn btn-outline-success btn-sm me-1" (click)="checkDeal()">Add Bid</button>
+                </a>
+            </div>
+        </div>
+        }
+
+
+        <div class="row g-3">
+
+            <div class="col-12 col-lg-12">
+                <!-- Comment List Start -->
+                @for(i of bidsData; track $index){
+                <div class="card p-3 mb-4 shadow-sm">
+                    <div class="d-flex flex-wrap align-items-center gap-2">
+                        <!-- User Image -->
+                        <img [src]="i.userImage" class="img-fluid rounded-circle me-3"
+                            style="width: 60px; height: 60px; object-fit: cover;">
+
+                        <div class="d-flex flex-wrap justify-content-between align-items-center flex-grow-1 gap-2">
+                            <div class="d-flex flex-column me-3">
+                                <h5 class="mb-0">
+                                    <a href="" class="text-dark text-decoration-none">{{ i.userName }}</a>
+                                </h5>
+                                <p class="mb-0 text-muted fs-6" style="font-weight: 500; letter-spacing: 0.5px;">
+                                    <i class="bi bi-palette-fill"></i> {{ i.paintingName }}
+                                </p>
+                            </div>
+
+                            <div class="d-flex flex-column text-end me-3">
+                                <span class="fw-bold text-primary" style="font-size: 1.1rem;">
+                                    Amount: <span class="text-success">{{ i.price | currency:'INR' }}</span>
+                                </span>
+                            </div>
+
+                            <div class="d-flex align-items-center">
+                                @if(i.status=="pending"){
+                                <span class="badge bg-info me-2" style="font-size: 12px;">
+                                    Pending
+                                </span>
+                                }
+                                @if(i.status=="accepted"){
+                                <span class="badge bg-success me-2" style="font-size: 12px;">
+                                    Accepted
+                                </span>
+                                }
+                                @if(i.status=="rejected"){
+                                <span class="badge bg-danger me-2" style="font-size: 12px;">
+                                    Rejected
+                                </span>
+                                }
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                }
+
+                <!-- Comment List End -->
+
+
+            </div>

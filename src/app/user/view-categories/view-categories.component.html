@@ -1,0 +1,46 @@
+<!-- Hero Start -->
+<div class="container-fluid bg-primary py-5 bg-hero">
+    <div class="container py-5">
+        <div class="row justify-content-start">
+            <div class="col-12 col-lg-8 text-center text-lg-start">
+                <h1 class="display-1 text-dark">Explore By Category</h1>
+                <div class="pt-2">
+                    <a href="" class="btn btn-secondary rounded-pill py-2 px-4 mx-2">Home</a>
+                    <a class="btn btn-secondary rounded-pill py-2 px-4 mx-2">Categories</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Hero End -->
+
+<!-- Blog Start -->
+<div class="container-fluid py-5">
+    <div class="container py-5">
+        <div class="text-center mx-auto mb-5" style="max-width: 500px;">
+            <h1 class="display-5">Explore Paintings by Category</h1>
+            <hr class="w-25 mx-auto text-primary" style="opacity: 1;">
+        </div>
+        <div class="row g-3">
+            @for(category of categories ; track $index){
+            <div class="col-12 col-xl-4 col-lg-6">
+                <div class="blog-item bg-white rounded overflow-hidden shadow-sm border">
+                    <img class="img-fluid w-100" [src]="category.imageUrl" alt="Category Image"
+                        style="object-fit: cover; height: 200px;">
+                        
+                    <div class="p-4">
+                       <a [routerLink]="['/user/view-paintings-by-category',category.id]"> <h5 class="text-primary fw-bold mb-3">{{category.name}}</h5></a>
+                        <p class="text-muted">{{category.description}}</p>
+                    </div>
+                </div>
+            </div>
+
+            }
+
+
+
+
+        </div>
+    </div>
+</div>
+<!-- Blog End -->

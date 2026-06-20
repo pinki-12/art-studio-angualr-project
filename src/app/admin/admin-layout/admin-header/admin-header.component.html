@@ -1,0 +1,26 @@
+
+
+
+<!-- Navbar Start -->
+<nav class="navbar navbar-expand-lg bg-dark navbar-dark shadow-sm px-5 py-3 py-lg-0">
+    <a routerlink="index.html" class="navbar-brand p-0">
+        <h1 class="m-0 text-uppercase text-primary"><i class="bi bi-palette-fill me-3"></i>ART STUDIO</h1>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarCollapse">
+        <div class="navbar-nav ms-auto py-0 pe-4 border-end border-5 border-primary">
+            <a routerLink="/admin/dashboard" class="nav-item nav-link" routerLinkActive="active">Dashboard</a>
+            <a routerLink="/admin/manage-category" class="nav-item nav-link"routerLinkActive="active">CATEGORIES</a>
+            <a routerLink="/admin/manage-users" class="nav-item nav-link" routerLinkActive="active">USERS</a>
+            <a routerLink="/admin/view-paintings" class="nav-item nav-link" routerLinkActive="active">PAINTINGS</a>
+            
+        </div>
+       
+            <a  (click)="logout()" class="nav-item nav-link" routerLinkActive="active">Logout</a>
+    
+    </div>
+</nav>
+<!-- Navbar End -->
+

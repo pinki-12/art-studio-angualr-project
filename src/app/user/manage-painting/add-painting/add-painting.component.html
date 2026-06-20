@@ -1,0 +1,100 @@
+<!-- Hero Start -->
+<div class="container-fluid bg-primary py-5 bg-hero">
+    <div class="container py-5">
+        <div class="row justify-content-start">
+            <div class="col-12 col-lg-8 text-center text-lg-start">
+                <h1 class="display-1 text-dark">Add New Painting</h1>
+                <div class="pt-2">
+                    <a routerLink="" class="btn btn-secondary rounded-pill py-2 px-4 mx-2">Home</a>
+                    <a routerLink="" class="btn btn-secondary rounded-pill py-2 px-4 mx-2">Register</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Hero End -->
+
+<!-- Contact Start -->
+<div class="container-xxl mt-5">
+    <div class="container">
+        <div class="row g-5">
+
+            <div class="col-12 col-lg-8 offset-lg-2 wow fadeIn" data-wow-delay="0.1s">
+
+                <form (submit)="submit()" #addForm="ngForm">
+                    <div class="row g-3">
+
+                        <div class="col-md-12">
+                            <div class="form-floating">
+
+                                <ng-select class="" placeholder="Choose Category" name="categoryId"
+                                    [(ngModel)]="paintingObj.categoryId"  (change)="selectCat($event)">
+
+                                    <ng-option [disabled]="true">Choose Category</ng-option>
+                                    @for(i of categories ; track $index){
+
+                                    <ng-option [value]="i?.id">{{i.name}}</ng-option>
+                                    }
+
+                                </ng-select>
+
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                <input type="name" class="form-control" required id="name" placeholder="Name"
+                                    name="name" [(ngModel)]="paintingObj.name">
+                                <label for="name">Name</label>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                <input type="number" class="form-control" required id="contact"
+                                    placeholder="Start Price" name="startPrice" [(ngModel)]="paintingObj.startPrice">
+                                <label for="contact">Start Price</label>
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="form-floating">
+                                <input type="file" class="form-control" required placeholder="Image "
+                                    (change)="imgUpload($event)" (change)="imgUpload($event)">
+                                <label for="">Image </label>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                <input type="text" class="form-control" required id="email" placeholder="Your Email"
+                                    name="idea" [(ngModel)]="paintingObj.idea">
+                                <label for="email">Idea</label>
+                            </div>
+                        </div>
+
+
+                        <div class="col-6">
+                            <div class="form-floating">
+                                <input type="text" class="form-control" required id="size" placeholder="size"
+                                    name="size" [(ngModel)]="paintingObj.size">
+                                <label for="size">Size </label>
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="form-floating">
+                                <textarea type="address" class="form-control" required id="address"
+                                    placeholder="description" name="description"
+                                    [(ngModel)]="paintingObj.description"> </textarea>
+                                <label for="address">Description</label>
+                            </div>
+                        </div>
+
+                        <div class="col-12">
+                            <button class="btn btn-primary py-3 px-4 mb-4" type="submit"
+                                [disabled]="addForm.invalid">Add Now</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="col-12 col-lg-3 d-none d-lg-block"></div>
+        </div>
+    </div>
+</div>
+<!-- Contact End -->
